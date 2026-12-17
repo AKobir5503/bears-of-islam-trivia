@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Bears of Islam: The Trivia</title>
+<meta name="claude:search" content="A comedic cricket trivia game about an amateur T20 team. Players answer 10 random timed questions about real match stats, with roasts, honors, confetti and a trophy cabinet. Dark green and gold quiz-show look." />
+<meta name="description" content="How well do you know the worst (best) team in the Alpharetta Pendu League?" />
+<meta property="og:title" content="Bears of Islam: The Trivia 🐻🏏" />
+<meta property="og:description" content="One win. Infinite memories. Prove you were there." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg1:#07130d; --bg2:#0d2a1b; --green:#1ed760; --gold:#ffcc33; --red:#ff3b5c;
+    --ink:#f4fff8; --muted:#9fc3ad; --card:rgba(255,255,255,.06); --stroke:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%} html{background:#07130d}
+  body{
+    font-family:Rubik,system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(1200px 700px at 20% -10%,#1f5a36 0%,transparent 60%),
+               radial-gradient(900px 600px at 110% 110%,#4a3a07 0%,transparent 55%),
+               linear-gradient(160deg,var(--bg1),var(--bg2));
+    background-attachment:fixed;overflow-x:hidden;min-height:100%;
+  }
+  #floaters{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .floater{position:absolute;font-size:28px;opacity:.13;animation:floatUp linear infinite}
+  @keyframes floatUp{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(540deg)}}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+  .wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:20px 16px 40px;min-height:100vh;display:flex;flex-direction:column}
+  .screen{display:none;flex:1;flex-direction:column;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+  .screen.active{display:flex}
+  @keyframes pop{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+
+  h1,h2,.bungee{font-family:Bungee,Impact,sans-serif;letter-spacing:.5px}
+  .logo{font-size:78px;text-align:center;filter:drop-shadow(0 8px 20px rgba(30,215,96,.5));animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+  .title{font-size:clamp(34px,9vw,60px);text-align:center;line-height:1;
+    background:linear-gradient(90deg,var(--green),var(--gold),var(--green));background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  .subtitle{text-align:center;color:var(--muted);margin:10px auto 22px;max-width:480px;line-height:1.45}
+  .record{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .pill{background:var(--card);border:1px solid var(--stroke);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px}
+  .pill b{color:var(--gold)}
+
+  .panel{background:var(--card);border:1px solid var(--stroke);border-radius:22px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  label.lbl{display:block;font-weight:800;margin-bottom:8px;color:var(--gold);text-transform:uppercase;font-size:13px;letter-spacing:1px}
+  select{width:100%;padding:14px;border-radius:14px;border:2px solid var(--stroke);background:#0b1f14;color:var(--ink);font:600 16px Rubik,sans-serif;appearance:none}
+  .btn{font-family:Bungee,Impact,sans-serif;font-size:20px;border:0;border-radius:18px;padding:16px 20px;cursor:pointer;color:#062010;
+    background:linear-gradient(180deg,#5dff9a,var(--green));box-shadow:0 6px 0 #0f7a38,0 12px 30px rgba(30,215,96,.35);transition:transform .08s,box-shadow .08s;width:100%}
+  .btn:active{transform:translateY(5px);box-shadow:0 1px 0 #0f7a38}
+  .btn.gold{background:linear-gradient(180deg,#ffe27a,var(--gold));box-shadow:0 6px 0 #a07a00,0 12px 30px rgba(255,204,51,.3)}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--stroke);box-shadow:none;font-size:16px}
+  .stack{display:grid;gap:12px;margin-top:16px}
+
+  /* quiz */
+  .hud{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .hud .pill{font-size:13px}
+  .streak{color:var(--gold);font-weight:800;min-height:20px;text-align:center;font-size:14px}
+  .progress{height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:14px}
+  .progress>div{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .4s}
+  .timer{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:12px 0 4px}
+  .timer>div{height:100%;background:var(--green);width:100%}
+  .timer.low>div{background:var(--red)}
+  .qcard{position:relative}
+  .badges{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .badge{font-size:11px;font-weight:800;padding:5px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:1px}
+  .badge.roast{background:rgba(255,59,92,.18);color:#ff8fa3;border:1px solid rgba(255,59,92,.4)}
+  .badge.honor{background:rgba(255,204,51,.15);color:var(--gold);border:1px solid rgba(255,204,51,.4)}
+  .badge.type{background:rgba(30,215,96,.13);color:#8dffb8;border:1px solid rgba(30,215,96,.35)}
+  .question{font-size:clamp(19px,4.6vw,24px);font-weight:800;line-height:1.3;margin-bottom:16px}
+  .options{display:grid;gap:10px}
+  .options.two{grid-template-columns:1fr 1fr}
+  .opt{text-align:left;font:600 17px Rubik,sans-serif;color:var(--ink);padding:15px 16px;border-radius:16px;cursor:pointer;
+    background:rgba(255,255,255,.05);border:2px solid var(--stroke);transition:transform .12s,background .15s,border-color .15s;display:flex;gap:12px;align-items:center}
+  .opt .k{font-family:Bungee;font-size:14px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1);flex:none}
+  .options.two .opt{flex-direction:column;justify-content:center;text-align:center;min-height:110px;font-size:18px}
+  .opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--green);background:rgba(30,215,96,.1)}
+  .opt:disabled{cursor:default}
+  .opt.right{background:rgba(30,215,96,.25);border-color:var(--green);animation:pulse .5s}
+  .opt.wrong{background:rgba(255,59,92,.22);border-color:var(--red)}
+  .opt.dim{opacity:.45}
+  @keyframes pulse{50%{transform:scale(1.04)}}
+  .shake{animation:shake .45s}
+  @keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+
+  .feedback{margin-top:14px;display:none;animation:pop .4s}
+  .feedback.show{display:block}
+  .verdict{font-family:Bungee;font-size:26px;margin-bottom:6px}
+  .verdict.good{color:var(--green)} .verdict.bad{color:var(--red)}
+  .fact{color:#d8f5e2;line-height:1.5;font-size:16px}
+  .points{color:var(--gold);font-weight:800;margin-top:6px}
+
+  .stamp{position:fixed;left:50%;top:40%;z-index:60;font-family:Bungee;font-size:clamp(48px,15vw,110px);pointer-events:none;
+    transform:translate(-50%,-50%) rotate(-12deg) scale(3);opacity:0;text-shadow:0 6px 0 rgba(0,0,0,.35);white-space:nowrap}
+  .stamp.go{animation:stamp 1.1s ease-out forwards}
+  @keyframes stamp{15%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}70%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1.05)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-12deg) scale(.9)}}
+
+  /* results */
+  .bigscore{font-family:Bungee;font-size:clamp(64px,20vw,110px);text-align:center;line-height:1;margin-top:8px;color:var(--gold);text-shadow:0 8px 30px rgba(255,204,51,.4)}
+  .rank{font-family:Bungee;text-align:center;font-size:clamp(22px,6vw,32px);margin:10px 0 4px;color:var(--green)}
+  .rankdesc{text-align:center;color:var(--muted);margin-bottom:18px;line-height:1.45}
+  .card-me h3{font-family:Bungee;color:var(--gold);margin-bottom:6px;font-size:18px}
+  .card-me p{line-height:1.5}
+  .recap{margin-top:14px;display:grid;gap:8px;max-height:300px;overflow:auto;padding-right:4px}
+  .recap div{font-size:14px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border-left:4px solid var(--green);line-height:1.35}
+  .recap div.x{border-left-color:var(--red)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--gold);color:#221a00;font-weight:800;padding:12px 18px;border-radius:14px;z-index:70;display:none}
+
+  /* trophy cabinet */
+  .awards{display:grid;gap:12px}
+  .award{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--stroke)}
+  .award .e{font-size:34px;line-height:1}
+  .award h4{font-family:Bungee;font-size:15px;color:var(--gold);margin-bottom:3px;letter-spacing:.3px}
+  .award p{font-size:14.5px;color:#d8f5e2;line-height:1.4}
+  .award p b{color:var(--ink)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .icon-btn{background:var(--card);border:1px solid var(--stroke);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;font:600 14px Rubik}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;opacity:.7}
+</style>
+</head>
+<body>
+<div id="floaters"></div>
+<canvas id="confetti"></canvas>
+<div class="stamp" id="stamp"></div>
+<div class="toast" id="toast"></div>
+
+<div class="wrap">
+  <div class="topbar">
+    <span></span>
+    <button class="icon-btn" id="muteBtn" aria-label="Toggle sound">🔊 Sound</button>
+  </div>
+
+  <!-- HOME -->
+  <section class="screen active" id="home">
+    <div class="logo">🐻🏏</div>
+    <h1 class="title">BEARS OF ISLAM</h1>
+    <p class="bungee" style="text-align:center;color:var(--gold);margin-top:6px;letter-spacing:2px">THE TRIVIA</p>
+    <p class="subtitle">Alpharetta Pendu League, Summer T20 '24 &amp; '25. One league win. Infinite wides. Unlimited memories. Prove you were actually there.</p>
+    <div class="record">
+      <span class="pill">2024 league: <b>1W – 3L</b></span>
+      <span class="pill">Wides: <b>too many</b></span>
+      <span class="pill">MVP: <b>Extras</b></span>
+    </div>
+    <div class="panel">
+      <label class="lbl" for="who">Who's batting? (pick yourself)</label>
+      <select id="who"></select>
+      <div class="stack">
+        <button class="btn" id="playBtn">▶ PLAY (10 BALLS)</button>
+        <button class="btn gold" id="trophyBtn">🏆 TROPHY CABINET</button>
+      </div>
+    </div>
+    <footer>Every stat is real and pulled from CricClubs. Please direct complaints to your own bowling figures.</footer>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="quiz">
+    <div class="hud">
+      <span class="pill" id="qnum">Ball 1/10</span>
+      <span class="streak" id="streak"></span>
+      <span class="pill">Score: <b id="score">0</b></span>
+    </div>
+    <div class="progress"><div id="prog" style="width:0%"></div></div>
+    <div class="panel qcard" id="qcard">
+      <div class="badges" id="badges"></div>
+      <div class="question" id="question"></div>
+      <div class="options" id="options"></div>
+      <div class="timer" id="timerWrap"><div id="timer"></div></div>
+      <div class="feedback" id="feedback">
+        <div class="verdict" id="verdict"></div>
+        <div class="fact" id="fact"></div>
+        <div class="points" id="pts"></div>
+        <div class="stack"><button class="btn" id="nextBtn">NEXT BALL ➜</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="screen" id="results">
+    <p class="bungee" style="text-align:center;color:var(--muted)">INNINGS OVER</p>
+    <div class="bigscore" id="final">0/10</div>
+    <p style="text-align:center;color:var(--gold);font-weight:800" id="finalPts"></p>
+    <div class="rank" id="rank"></div>
+    <p class="rankdesc" id="rankdesc"></p>
+    <div class="panel card-me">
+      <h3 id="meName"></h3>
+      <p id="meBio"></p>
+    </div>
+    <div class="stack">
+      <button class="btn" id="againBtn">🔁 BAT AGAIN (NEW QUESTIONS)</button>
+      <button class="btn gold" id="shareBtn">📣 FLEX IN THE GROUP CHAT</button>
+      <button class="btn ghost" id="homeBtn">🏠 Home</button>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <label class="lbl">Ball-by-ball recap</label>
+      <div class="recap" id="recap"></div>
+    </div>
+  </section>
+
+  <!-- TROPHY CABINET -->
+  <section class="screen" id="trophies">
+    <h2 class="title" style="font-size:clamp(28px,8vw,44px)">TROPHY CABINET</h2>
+    <p class="subtitle">The official (unofficial) Bears of Islam awards. Fame and shame, equally deserved.</p>
+    <div class="awards" id="awards"></div>
+    <div class="stack"><button class="btn" id="backBtn">⬅ BACK TO THE CREASE</button></div>
+  </section>
+</div>
+
+<script src="questions.js"></script>
+<script>
+(() => {
+  const ROUND = 10, TIME = 20;
+  const $ = id => document.getElementById(id);
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pick = a => a[Math.random() * a.length | 0];
+
+  // ---------- floating background ----------
+  const fl = $("floaters");
+  ["🏏","🐻","⚾","🏆","🐻","🏏"].forEach((e, i) => {
+    for (let k = 0; k < 3; k++) {
+      const s = document.createElement("span");
+      s.className = "floater"; s.textContent = e;
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.animationDuration = 14 + Math.random() * 16 + "s";
+      s.style.animationDelay = -Math.random() * 30 + "s";
+      s.style.fontSize = 18 + Math.random() * 26 + "px";
+      fl.appendChild(s);
+    }
+  });
+
+  // ---------- sound ----------
+  let muted = localStorage.getItem("boi-muted") === "1", ctx;
+  const muteBtn = $("muteBtn");
+  const paintMute = () => muteBtn.textContent = muted ? "🔇 Muted" : "🔊 Sound";
+  paintMute();
+  muteBtn.onclick = () => { muted = !muted; localStorage.setItem("boi-muted", muted ? "1" : "0"); paintMute(); };
+  function tone(freq, dur, type = "square", when = 0, vol = .08) {
+    if (muted) return;
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + when;
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur);
+  }
+  const sfx = {
+    right: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .15, "square", i * .07)),
+    wrong: () => { tone(220, .25, "sawtooth"); tone(160, .4, "sawtooth", .15); },
+    tick: () => tone(900, .04, "sine", 0, .04),
+    click: () => tone(600, .05, "triangle", 0, .05),
+    fanfare: () => [392, 523, 659, 784, 659, 784, 1046].forEach((f, i) => tone(f, .18, "square", i * .12)),
+  };
+
+  // ---------- confetti ----------
+  const cv = $("confetti"), cx = cv.getContext("2d"); let parts = [], raf;
+  const resize = () => { cv.width = innerWidth; cv.height = innerHeight; };
+  addEventListener("resize", resize); resize();
+  function confetti(n = 120) {
+    const colors = ["#1ed760", "#ffcc33", "#ffffff", "#ff3b5c", "#5dff9a"];
+    for (let i = 0; i < n; i++) parts.push({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .35, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, s: 4 + Math.random() * 6, c: pick(colors), r: Math.random() * 6, vr: (Math.random() - .5) * .3, life: 120 + Math.random() * 60 });
+    if (!raf) loop();
+  }
+  function loop() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    parts = parts.filter(p => p.life-- > 0 && p.y < cv.height + 20);
+    parts.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); cx.restore(); });
+    raf = parts.length ? requestAnimationFrame(loop) : (cx.clearRect(0, 0, cv.width, cv.height), null);
+  }
+
+  function stamp(text, color) {
+    const s = $("stamp"); s.textContent = text; s.style.color = color;
+    s.classList.remove("go"); void s.offsetWidth; s.classList.add("go");
+  }
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 2200); }
+
+  // ---------- screens ----------
+  function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id)); scrollTo({ top: 0, behavior: "smooth" }); }
+
+  // player picker
+  const who = $("who");
+  who.innerHTML = '<option value="">— pick your name —</option>' + Object.keys(PLAYERS).map(n => `<option>${n}</option>`).join("");
+  who.value = localStorage.getItem("boi-who") || "";
+
+  // ---------- game ----------
+  const TYPE_LABEL = { mc: "Multiple choice", tf: "True or false", who: "Who am I?", vs: "Which is bigger?" };
+  const RIGHT_STAMPS = [["SIX!", "#1ed760"], ["FOUR!", "#1ed760"], ["HOWZAT!", "#ffcc33"], ["BOWLED HIM!", "#ffcc33"], ["CLEAN HIT!", "#1ed760"]];
+  const WRONG_STAMPS = [["WIDE!", "#ff3b5c"], ["DUCK! 🦆", "#ff3b5c"], ["NO BALL!", "#ff3b5c"], ["DROPPED!", "#ff3b5c"], ["EXTRAS +1", "#ff3b5c"]];
+  const RIGHT_LINES = ["Correct! More accurate than our bowling.", "Nailed it. Unlike our run chases.", "Right! You were clearly paying attention from the bench.", "Correct! That's a better strike rate than Haroon.", "Yes! The Bears thank you for your service."];
+  const WRONG_LINES = ["Wrong. That one went for 4 byes.", "Nope. Wider than an Abdullah Fidai over.", "Incorrect. Talal-level contribution.", "Wrong! You've been sent back to the bench.", "Nope. Even Extras knew that one."];
+  const TIMEOUT_LINES = ["TIMED OUT. Batting like Haroon: 38 balls, no runs.", "Too slow! Farzaan scored faster than that.", "Timed out. The umpire's already gone home."];
+
+  let round = [], idx = 0, correct = 0, points = 0, streak = 0, best = 0, log = [], timerId, tLeft, locked;
+
+  function buildRound() {
+    // balance: try to get a mix of roast + honor and different types
+    const pool = shuffle(QUESTIONS);
+    const out = [], typeCount = {};
+    let honors = 0;
+    for (const q of pool) {
+      if (out.length >= ROUND) break;
+      const cap = q.type === "mc" ? 6 : 2;
+      if ((typeCount[q.type] || 0) >= cap) continue;
+      if (q.vibe === "honor" && honors >= 3) continue; // mostly roasts, a few honors
+      typeCount[q.type] = (typeCount[q.type] || 0) + 1; out.push(q);
+      if (q.vibe === "honor") honors++;
+    }
+    for (const q of pool) { if (out.length >= ROUND) break; if (!out.includes(q)) out.push(q); }
+    return shuffle(out).map(q => {
+      const order = (q.type === "tf" || q.type === "vs") ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i));
+      return { ...q, order };
+    });
+  }
+
+  function start() {
+    localStorage.setItem("boi-who", who.value);
+    round = buildRound(); idx = 0; correct = 0; points = 0; streak = 0; best = 0; log = [];
+    $("score").textContent = 0; show("quiz"); render();
+  }
+
+  function render() {
+    locked = false;
+    const q = round[idx];
+    $("qnum").textContent = `Ball ${idx + 1}/${ROUND}`;
+    $("prog").style.width = (idx / ROUND * 100) + "%";
+    $("badges").innerHTML = `<span class="badge type">${TYPE_LABEL[q.type]}</span><span class="badge ${q.vibe}">${q.vibe === "roast" ? "🔥 Roast" : "👑 Honor"}</span>`;
+    $("question").textContent = q.q;
+    const opts = $("options"); opts.className = "options" + (q.options.length === 2 ? " two" : ""); opts.innerHTML = "";
+    q.order.forEach((oi, k) => {
+      const b = document.createElement("button"); b.className = "opt"; b.dataset.i = oi;
+      b.innerHTML = `<span class="k">${q.options.length === 2 ? (k ? "B" : "A") : "ABCD"[k]}</span><span></span>`;
+      b.lastChild.textContent = q.options[oi];
+      b.onclick = () => answer(oi);
+      opts.appendChild(b);
+    });
+    $("feedback").classList.remove("show");
+    $("timerWrap").style.display = "";
+    startTimer();
+  }
+
+  function startTimer() {
+    clearInterval(timerId); tLeft = TIME * 10;
+    const bar = $("timer"), wrap = $("timerWrap");
+    bar.style.width = "100%"; wrap.classList.remove("low");
+    timerId = setInterval(() => {
+      tLeft--; bar.style.width = (tLeft / (TIME * 10) * 100) + "%";
+      if (tLeft <= 50) { wrap.classList.add("low"); if (tLeft % 10 === 0) sfx.tick(); }
+      if (tLeft <= 0) { clearInterval(timerId); answer(-1); }
+    }, 100);
+  }
+
+  function answer(i) {
+    if (locked) return; locked = true; clearInterval(timerId);
+    const q = round[idx], ok = i === q.answer;
+    document.querySelectorAll(".opt").forEach(b => {
+      b.disabled = true; const bi = +b.dataset.i;
+      if (bi === q.answer) b.classList.add("right");
+      else if (bi === i) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    let gained = 0;
+    if (ok) {
+      correct++; streak++; best = Math.max(best, streak);
+      const speed = Math.round(Math.max(0, tLeft) / 10 * 5);
+      const mult = streak >= 3 ? 2 : 1;
+      gained = (100 + speed) * mult; points += gained;
+      const [t, c] = pick(RIGHT_STAMPS); stamp(t, c); sfx.right(); confetti(streak >= 3 ? 180 : 90);
+      $("verdict").className = "verdict good"; $("verdict").textContent = pick(RIGHT_LINES);
+      $("pts").textContent = `+${gained} pts` + (mult > 1 ? `  (🔥 x2 streak bonus)` : "") + (speed > 60 ? "  ⚡ quick hands" : "");
+    } else {
+      streak = 0;
+      const [t, c] = i === -1 ? ["TIMED OUT!", "#ff3b5c"] : pick(WRONG_STAMPS); stamp(t, c); sfx.wrong();
+      const card = $("qcard"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      $("verdict").className = "verdict bad"; $("verdict").textContent = i === -1 ? pick(TIMEOUT_LINES) : pick(WRONG_LINES);
+      $("pts").textContent = "+0 pts. The scorer didn't even look up.";
+    }
+    $("fact").textContent = q.fact;
+    $("score").textContent = points;
+    $("streak").textContent = streak >= 2 ? `🔥 ${streak} in a row!` : "";
+    $("timerWrap").style.display = "none";
+    $("feedback").classList.add("show");
+    $("nextBtn").textContent = idx === ROUND - 1 ? "SEE YOUR SCORECARD 🏁" : "NEXT BALL ➜";
+    log.push({ q: q.q, ok, ans: q.options[q.answer] });
+    setTimeout(() => $("feedback").scrollIntoView({ behavior: "smooth", block: "nearest" }), 150);
+  }
+
+  function next() { sfx.click(); idx++; if (idx >= ROUND) finish(); else render(); }
+
+  const RANKS = [
+    [0, "CERTIFIED WIDE", "You contributed nothing but runs to the other team. Honestly? Very on-brand for a Bear."],
+    [3, "DID NOT BAT", "Kept the bench warm, cheered loudly, remembered almost nothing. A true supporter."],
+    [5, "TAIL-ENDER WITH HEART", "You were there. Kind of. Like a 1* off 20 — technically not out."],
+    [7, "PHANTOMS SURVIVOR", "You remember the pain. You remember the 1-wicket loss. You have the scars to prove it."],
+    [9, "BULLDOG SLAYER", "June 28, 2024 lives in your heart rent-free. You'd have been Man of the Match."],
+    [10, "BEAR OF THE CENTURY", "Perfect. You know more about this team than CricClubs does. Seek help, legend."],
+  ];
+
+  function finish() {
+    $("prog").style.width = "100%";
+    const r = RANKS.filter(x => correct >= x[0]).pop();
+    $("final").textContent = `${correct}/${ROUND}`;
+    $("finalPts").textContent = `${points} points · best streak ${best}`;
+    $("rank").textContent = r[1]; $("rankdesc").textContent = r[2];
+    const name = who.value || "Mystery Bear";
+    $("meName").textContent = who.value ? `Scouting report: ${name}` : "Scouting report: Mystery Bear";
+    $("meBio").textContent = who.value ? PLAYERS[name] : "Didn't pick a name. Classic Bears move: no one knows who's batting next.";
+    $("recap").innerHTML = "";
+    log.forEach((l, i) => { const d = document.createElement("div"); if (!l.ok) d.className = "x"; d.textContent = `${l.ok ? "✅" : "❌"} ${i + 1}. ${l.q} → ${l.ans}`; $("recap").appendChild(d); });
+    const key = "boi-best-" + (who.value || "anon"), prev = +localStorage.getItem(key) || 0;
+    if (points > prev) { localStorage.setItem(key, points); if (prev) setTimeout(() => toast(`🎉 New personal best! (old: ${prev})`), 900); }
+    show("results");
+    if (correct >= 7) { sfx.fanfare(); confetti(250); setTimeout(() => confetti(200), 500); } else sfx.wrong();
+  }
+
+  async function share() {
+    const name = who.value ? who.value.split(" ")[0] : "I";
+    const verb = who.value ? "got" : "got";
+    const r = RANKS.filter(x => correct >= x[0]).pop()[1];
+    const text = `🐻🏏 ${name} ${verb} ${correct}/10 (${points} pts) on Bears of Islam Trivia. Rank: ${r}. Think you remember the Phantoms game better? 👉 ${location.href.split("#")[0]}`;
+    try {
+      if (navigator.share) { await navigator.share({ text }); return; }
+    } catch (e) { if (e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(text); toast("Copied! Paste it in the group chat 📋"); }
+    catch { prompt("Copy this:", text); }
+  }
+
+  // ---------- trophy cabinet ----------
+  const AWARDS = [
+    ["🐐", "The Undisputed GOAT", "<b>Hasib Uncle (Aslam Hasib)</b>: trained us, played with us, carried us. 2024: 459 points, most runs AND most wickets, Man of the Match."],
+    ["🎯", "Bowler of 2025", "<b>Haroon Khan</b>: 179 points, 7 wickets. Also 3 wickets in ONE over vs Phantoms (1-0-5-3)."],
+    ["🥇", "2025 Man of the Match", "<b>Abdullah Kobir</b>: the only MOM of the season. 1 wide in 7 overs. From 'did not bat' to legend."],
+    ["💥", "Fastest Hands", "<b>Hadi Syed</b>: 24 off 10 in the legendary Bulldogs win. Avg 28.5, SR 135.7 in 2024."],
+    ["🔥", "Strike Rate King (2025)", "<b>Tahsan Hasan</b>: 20 off 12. SR 166.67."],
+    ["🧤", "Safe Hands (2024)", "<b>Abdullah Kobir</b>: 6 catches + 2 run-outs. Hands like glue, bat never left the bag."],
+    ["4️⃣", "Only 4-Fer in the League", "<b>Ahsan Zulfiqar</b>: 4-0-28-4 vs From the Villages."],
+    ["🌟", "Most Runs (2025)", "<b>Ali Maan</b>: 49 runs. Plus a wicket maiden vs Phantoms."],
+    ["👑", "Team MVP (every game)", "<b>Extras</b>: outscored every opposition batter in 5 of our 7 league games. Also top-scored for US vs Villages (42) and Raiders (46). About 30% of all our runs. Undefeated."],
+    ["💯", "The Century", "<b>The whole team</b>: exactly 100 wides in 4 league games in 2024. Our only hundred, ever. Highest individual score in two seasons: 28."],
+    ["🎁", "Most Generous Bowler", "<b>Abdullah Fidai</b>: 30 wides + 8 no-balls in 9 overs (2025). Gives back to the community."],
+    ["🐢", "The Wall", "<b>Farzaan Siddiqui</b>: 1* off 20 balls. Strike rate 5.00. Bowlers still have nightmares (of boredom)."],
+    ["🏏", "The Test Cricketer", "<b>Haroon Khan</b>: 11 off 38 in 2025, 16 off 44 in practice. Bowls like a Ferrari, bats for a 5-day draw."],
+    ["🛒", "Walmart ka Bumrah", "<b>That one Raiders bowler</b>, as named by Humza. Same action, Great Value pace."],
+    ["🎯", "Head Hunter", "<b>Rayyan Salman</b>: fastest bowler on the team. Line and length: the batter's face."],
+    ["⚾", "Wills Park Fortress", "<b>The baseball turf at Wills Park</b>: home of our ONLY win (vs UGA). Every other ground: losses."],
+    ["🎥", "Camera Shy", "<b>Mafaaz Siddiqui</b>: hit record and watch the wides start."],,
+    ["📉", "Below Zero", "<b>Talal Ashraf</b>: -15 points in 2024. Mathematically, the team would've been better with 10 players."],
+    ["💀", "The Heartbreak", "<b>Phantoms, 07/24/2024</b>: lost by 1 wicket after bowling 23 wides. We don't talk about it. (We talk about it constantly.)"],
+    ["🎉", "THE WIN", "<b>Georgia Bulldogs, 06/28/2024</b>: Bears 135, Bulldogs 105. Won by 30. Never forget."],
+  ];
+  $("awards").innerHTML = AWARDS.map(([e, h, p]) => `<div class="award"><div class="e">${e}</div><div><h4>${h}</h4><p>${p}</p></div></div>`).join("");
+
+  // ---------- wiring ----------
+  $("playBtn").onclick = () => { sfx.click(); start(); };
+  $("againBtn").onclick = () => { sfx.click(); start(); };
+  $("homeBtn").onclick = () => { sfx.click(); show("home"); };
+  $("trophyBtn").onclick = () => { sfx.click(); show("trophies"); };
+  $("backBtn").onclick = () => { sfx.click(); show("home"); };
+  $("nextBtn").onclick = next;
+  $("shareBtn").onclick = share;
+  document.addEventListener("keydown", e => {
+    if (!$("quiz").classList.contains("active")) return;
+    if (!locked) { const k = "1234abcd".indexOf(e.key.toLowerCase()); if (k >= 0) { const b = document.querySelectorAll(".opt")[k % 4]; if (b) b.click(); } }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); }
+  });
+})();
+</script>
+</body>
+</html>
