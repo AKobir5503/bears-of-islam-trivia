@@ -454,6 +454,131 @@ const QUESTIONS = [
     fact: "Rayyan Salman. Every ball a heat-seeking missile. Destination: unknown."
   },
 
+  // ═════════ KAPTAAN SAAB MAFAAZ (glaze section) ═════════
+  {
+    type: "mc", vibe: "honor",
+    q: "Abhiram: the greatest batter in the league. Which Bear is the ONLY one to ever BOWL him?",
+    options: ["Haroon Khan", "Aslam Hasib", "Mafaaz Siddiqui", "Nobody, he's unbowlable"],
+    answer: 2,
+    fact: "MAFAAZ SIDDIQUI. First over of the match vs the Bulldogs, clean bowled Abhiram for a 4-ball DUCK. Nobody else on this team ever touched his stumps. Legend behavior."
+  },
+  {
+    type: "mc", vibe: "honor",
+    q: "Who was the OG Kaptaan Saab of the Bears of Islam?",
+    options: ["Ahsan Zulfiqar", "Mafaaz Siddiqui", "Hasib Uncle", "Extras"],
+    answer: 1,
+    fact: "Mafaaz Siddiqui, captain of the 2024 squad. The founding father. Every wide we bowled after he handed over the armband is on someone else."
+  },
+  {
+    type: "tf", vibe: "honor",
+    q: "TRUE or FALSE: Mafaaz once took 3 wickets in ONE OVER, and in another game finished it off with 2 wickets in the LAST over.",
+    options: ["TRUE", "FALSE"],
+    answer: 0,
+    fact: "TRUE. 3 in an over in the D/L practice win (8/0 to 10/3), and W-0-1-1-W to bowl out the Villages in another. Clutch Kaptaan."
+  },
+  {
+    type: "who", vibe: "honor",
+    q: "WHO AM I? OG captain. Bowled the league's best batter. 3-wicket over. (Please don't film me.)",
+    options: ["Mafaaz Siddiqui", "Ahsan Zulfiqar", "Mohsin Zulfiqar", "Zohair Hussain"],
+    answer: 0,
+    fact: "Kaptaan Saab Mafaaz. Glazed, as requested."
+  },
+
+  // ═════════ OVER-BY-OVER GEMS ═════════
+  {
+    type: "mc", vibe: "honor",
+    q: "THE WIN, very first over. After we lost a wicket, Hadi hit the next 4 balls for…",
+    options: ["1, 1, 0, 1", "6, 6, 4, 6", "4, 4, 4, 4", "Wide, wide, wide, wide"],
+    answer: 1,
+    fact: "6, 6, 4, 6. 22 runs in 4 balls. 24/1 after one over. The single greatest over in Bears history."
+  },
+  {
+    type: "mc", vibe: "honor",
+    q: "THE WIN: how did the Bulldogs' chase START?",
+    options: ["Aslam took 2 wickets in the first over", "They hit 20 off the first over", "Rain delay", "Kobir bowled the first over"],
+    answer: 0,
+    fact: "Aslam (Hasib Uncle) struck twice in the very first over: 14/2. Tone set. Later Mohsin added an over of W-0-1-0-0-W. Two wickets for 1 run."
+  },
+  {
+    type: "mc", vibe: "roast",
+    q: "Vs Bulldogs (2025), Haroon started an over with how many wides IN A ROW?",
+    options: ["1", "2", "5", "None, Haroon's a pro"],
+    answer: 2,
+    fact: "FIVE wides in a row to start the over. The Test cricketer was out here bowling like it's a 5-day game too."
+  },
+  {
+    type: "mc", vibe: "roast",
+    q: "Practice vs Bulldogs: Mafaaz bowled an over with how many wides in it?",
+    options: ["2", "4", "9", "0, he's flawless"],
+    answer: 2,
+    fact: "9 wides. A 15-ball over. (Same game he bowled Abhiram first over, so we forgive him. Mostly.)"
+  },
+  {
+    type: "mc", vibe: "honor",
+    q: "Vs Tuk Tuk XI (2025), how did Haroon finish off their innings?",
+    options: ["Wickets on the last 2 balls", "A maiden", "Hit for 3 sixes", "With a beamer"],
+    answer: 0,
+    fact: "0, 4, W, W. Two wickets in two balls to bowl them out for 118. Hat-trick ball never came because there was nobody left."
+  },
+  {
+    type: "mc", vibe: "honor",
+    q: "Vs Alpharetta Raiders (2025), Haroon bowled an over that went…",
+    options: ["0 0 0 0 0 0 (a MAIDEN)", "6 6 6 6 6 6", "wd wd wd wd wd", "He didn't bowl"],
+    answer: 0,
+    fact: "A maiden! Plus another over with 2 wickets. 4 overs, 1 maiden, 16 runs, 3 wickets. Bowling Haroon is a different human."
+  },
+  {
+    type: "mc", vibe: "honor",
+    q: "Practice win vs Villages: how did Aarib open the bowling?",
+    options: ["2 overs for 1 run", "2 overs for 30 runs", "6 wides first ball", "He got hit for 4 sixes"],
+    answer: 0,
+    fact: "A maiden, then 0-0-0-0-0-1. Two overs, ONE run. The 27-wides man had a clean day. Miracles happen."
+  },
+  {
+    type: "mc", vibe: "roast",
+    q: "Vs the Villages (2024), Aslam bowled an over that went 4, 4, W, 4, W, 0. What is that?",
+    options: ["Chaos", "Peak Bears", "2 wickets AND 3 fours in one over", "All of the above"],
+    answer: 3,
+    fact: "All of the above. 12 runs, 2 wickets, 3 boundaries. Entertainment value: 10/10."
+  },
+
+  // ═════════ CAREER RECORDS (both seasons) ═════════
+  {
+    type: "mc", vibe: "honor",
+    q: "Fewest wides of any Bear who bowled 5+ overs (both seasons combined)?",
+    options: ["Haroon Khan", "Abdullah Kobir", "Aarib Siddiqui", "Abdullah Fidai"],
+    answer: 1,
+    fact: "Abdullah Kobir: 3 wides in 9.2 overs across two seasons. The rest of the team: 183. The spinner stays accurate."
+  },
+  {
+    type: "mc", vibe: "honor",
+    q: "Most FOURS across both league seasons?",
+    options: ["Aslam Hasib", "Ali Maan & Hadi Syed (tied)", "Abdullah Fidai", "Tahsan Hasan"],
+    answer: 1,
+    fact: "Ali Maan and Hadi Syed, 10 each. Hasib Uncle had 8, Fidai 7. Two seasons, and our leaders have 10. Ten."
+  },
+  {
+    type: "mc", vibe: "honor",
+    q: "Most SIXES across both league seasons?",
+    options: ["Aarib Siddiqui", "Hadi Syed", "Mohsin Zulfiqar", "Tahsan Hasan"],
+    answer: 0,
+    fact: "Aarib Siddiqui: 5, all in 2024. Hadi has 4. The whole team hit 3 in all of 2025."
+  },
+  {
+    type: "mc", vibe: "honor",
+    q: "Most WICKETS across both league seasons?",
+    options: ["Aslam Hasib", "Haroon Khan", "Aarib Siddiqui", "Ahsan Zulfiqar"],
+    answer: 1,
+    fact: "Haroon Khan: 12 (5 + 7). Hasib Uncle took 9 in just one season. Aarib and Ahsan have 9 each."
+  },
+  {
+    type: "mc", vibe: "honor",
+    q: "Most RUNS across both league seasons?",
+    options: ["Aslam Hasib", "Ali Maan", "Hadi Syed", "Aarib Siddiqui"],
+    answer: 2,
+    fact: "Hadi Syed: 79 (57 + 22). Hasib Uncle 65, Ali Maan 58. Our all-time leading run-scorer has… 79. Bradman is shaking."
+  },
+
   // ═════════ WHO AM I? ═════════
   {
     type: "who", vibe: "roast",
@@ -514,7 +639,7 @@ const PLAYERS = {
   "Haroon Khan": "THE TEST CRICKETER. 3 wickets in one over vs Phantoms, 2025 points leader… bats at strike rate 28 in a T20.",
   "Humza Fawwaz": "ONE HIT WONDER. Rarely showed up, rarely scored, but that ONE shot lives forever. Also coined 'Walmart ka Bumrah'.",
   "Isa Saiyed": "Practice appearances only. A Bear of mystery.",
-  "Mafaaz Siddiqui": "3 wickets in one over when nobody was filming. 12 wides in 3 overs in another. Put the phone away and he's a legend.",
+  "Mafaaz Siddiqui": "KAPTAAN SAAB. The OG captain. The ONLY Bear to ever bowl Abhiram, the league's best batter. 3 wickets in one over. (Just keep the cameras away.)",
   "Mohsin Zulfiqar": "Hit 2 sixes vs Phantoms… then bowled 4 wides in a row in the same game. Pure cinema.",
   "Rayyan Salman": "Fastest bowler on the team. Aims for the head, not the stumps. -5 points in 2025, 8 wides in 2 overs. Batters fear him for the wrong reasons.",
   "Tahsan Hasan": "Actually a baseball player. Strike rate 166 in 2025, also 3 ducks. Swings for the fences every single ball.",

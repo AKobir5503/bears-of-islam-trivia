@@ -304,7 +304,7 @@
       if (out.length >= ROUND) break;
       const cap = q.type === "mc" ? 6 : 2;
       if ((typeCount[q.type] || 0) >= cap) continue;
-      if (q.vibe === "honor" && honors >= 3) continue; // mostly roasts, a few honors
+      if (q.vibe === "honor" && honors >= 4) continue; // mostly roasts, a few honors
       typeCount[q.type] = (typeCount[q.type] || 0) + 1; out.push(q);
       if (q.vibe === "honor") honors++;
     }
@@ -445,6 +445,9 @@
     ["🛒", "Walmart ka Bumrah", "<b>That one Raiders bowler</b>, as named by Humza. Same action, Great Value pace."],
     ["🎯", "Head Hunter", "<b>Rayyan Salman</b>: fastest bowler on the team. Line and length: the batter's face."],
     ["⚾", "Wills Park Fortress", "<b>The baseball turf at Wills Park</b>: home of our ONLY win (vs UGA). Every other ground: losses."],
+    ["👑", "Kaptaan Saab", "<b>Mafaaz Siddiqui</b>: OG captain, and the ONLY Bear to ever bowl Abhiram, the league's best batter (first over, 4-ball duck)."],
+    ["🎆", "Greatest Over Ever", "<b>Hadi Syed</b>: 6, 6, 4, 6 in the first over of THE WIN. 22 runs in 4 balls."],
+    ["📊", "All-Time Leaders", "<b>Runs:</b> Hadi 79. <b>Wickets:</b> Haroon 12. <b>Sixes:</b> Aarib 5. <b>Fours:</b> Ali & Hadi 10. <b>Fewest wides:</b> Kobir, 3 in 9.2 overs."],
     ["🎥", "Camera Shy", "<b>Mafaaz Siddiqui</b>: hit record and watch the wides start."],,
     ["📉", "Below Zero", "<b>Talal Ashraf</b>: -15 points in 2024. Mathematically, the team would've been better with 10 players."],
     ["💀", "The Heartbreak", "<b>Phantoms, 07/24/2024</b>: lost by 1 wicket after bowling 23 wides. We don't talk about it. (We talk about it constantly.)"],
